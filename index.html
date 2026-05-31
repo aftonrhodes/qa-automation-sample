@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>Quality Assurance Portfolio Dashboard</h1>
+    <p>Interactive QA automation sample for senior-level portfolio work.</p>
+
+    <section id="user-profile">
+        <h2>User Profile</h2>
+        <p><strong>Name:</strong> Alex Morgan</p>
+        <p><strong>Role:</strong> Senior QA Automation Engineer</p>
+        <p><strong>Email:</strong> alex.morgan@example.com</p>
+    </section>
+
+    <section id="datatable">
+        <h2>DataTable</h2>
+        <table border="1" cellpadding="8" cellspacing="0">
+            <thead>
+                <tr>
+                    <th>Test Case</th>
+                    <th>Status</th>
+                    <th>Duration</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Login flow</td>
+                    <td>Passed</td>
+                    <td>4s</td>
+                </tr>
+                <tr>
+                    <td>Profile update</td>
+                    <td>Failed</td>
+                    <td>7s</td>
+                </tr>
+                <tr>
+                    <td>Data export</td>
+                    <td>Passed</td>
+                    <td>3s</td>
+                </tr>
+                <tr>
+                    <td>Permissions check</td>
+                    <td>Passed</td>
+                    <td>5s</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="interaction-form">
+        <h2>Interaction Form</h2>
+        <form id="qa-form">
+            <div>
+                <label for="input-name">Name:</label>
+                <input type="text" id="input-name" name="input-name" placeholder="Enter name">
+            </div>
+            <div>
+                <label for="input-email">Email:</label>
+                <input type="email" id="input-email" name="input-email" placeholder="Enter email">
+            </div>
+            <div>
+                <button type="submit" id="submit-button">Send</button>
+                <button type="reset" id="reset-button">Reset</button>
+            </div>
+            <p id="form-message" style="color: green; display: none;">Success! Form submitted.</p>
+            <p id="form-error" style="color: red; display: none;">Please complete both fields before submitting.</p>
+        </form>
+    </section>
+
+    <section id="status-toggle">
+        <h2>Status Toggle</h2>
+        <label>
+            <input type="checkbox" id="status-checkbox">
+            Toggle Online Status
+        </label>
+        <p>Status: <span id="status-label">Offline</span></p>
+    </section>
+
+    <script>
+        document.getElementById('qa-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const name = document.getElementById('input-name').value.trim();
+            const email = document.getElementById('input-email').value.trim();
+            const message = document.getElementById('form-message');
+            const error = document.getElementById('form-error');
+
+            if (name && email) {
+                error.style.display = 'none';
+                message.style.display = 'block';
+                message.textContent = 'Success! Form submitted.';
+            } else {
+                message.style.display = 'none';
+                error.style.display = 'block';
+            }
+        });
+
+        document.getElementById('status-checkbox').addEventListener('change', function() {
+            const statusLabel = document.getElementById('status-label');
+            statusLabel.textContent = this.checked ? 'Online' : 'Offline';
+        });
+    </script>
+</body>
+</html>
